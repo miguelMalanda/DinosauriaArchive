@@ -47,23 +47,31 @@ nav a{
     text-decoration: none;
     color: wheat;
     padding: 5px 20px;
-    border-radius: 50%;
     transition: box-shadow 0.3s, background-color 0.3s, color 0.3s;
 }
 nav a:hover{
     background-color: var(--glow);
-    box-shadow: 0 0 15px 10px var(--glow);
     color: black;
+    text-decoration: none;
+}
+.current{
+    text-decoration: underline;
 }
 
 .logo{
     flex-shrink: 0;             /* que el flex no lo aplaste */
     padding: 0;
+    border-radius: 50%;
 }
 .logo img{
     display: block;
     height: 50px;
     width: auto;
+}
+.logo:hover{
+    background-color: var(--glow);
+    box-shadow: 0 0 10px 5px var(--glow);
+    color: black;
 }
 
 .hero{
