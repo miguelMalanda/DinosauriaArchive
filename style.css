@@ -162,6 +162,67 @@ nav a:hover{
     margin: 20px 0 30px;
 }
 
+/* ---------- Árbol evolutivo ---------- */
+.tree h1{
+    text-align: center;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin: 40px 0 30px;
+}
+.breadcrumb{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto 30px;
+    padding: 0 20px;
+}
+.breadcrumb button{
+    background-color: var(--green-card);
+    color: var(--wheat);
+    border: 1px solid rgba(245, 222, 179, 0.25);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.breadcrumb button:hover{
+    border-color: var(--glow);
+    color: var(--yellow);
+    box-shadow: 0 0 12px 2px var(--glow);
+}
+.breadcrumb .back-btn{
+    background-color: var(--green-nav);
+    color: var(--wheat);
+    margin-right: 8px;
+}
+.breadcrumb .sep{
+    color: rgba(245, 222, 179, 0.45);
+    user-select: none;
+}
+.breadcrumb .current-clade{
+    color: var(--yellow);
+    font-weight: bold;
+    padding: 6px 8px;
+}
+.clades{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 0 20px 60px;
+}
+/* Reutiliza el aspecto de .link-card; esto solo quita el estilo por defecto del <button> */
+.clade-card{
+    width: min(100%, 320px);
+    padding: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
 /* Pantallas pequeñas */
 @media (max-width: 600px){
     nav{
