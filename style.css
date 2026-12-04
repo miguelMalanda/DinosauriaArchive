@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Bungee+Inline&display=swap');
 
 :root{
-    --green-nav: green;                 
+    --green-nav: rgb(15, 30, 15);                 
     --green-dark: #16261a;              
     --green-card: #1f3524;              
     --yellow: #e9c46a;                  
@@ -29,7 +29,7 @@ nav{
     align-items: center;
     gap: 20px;
     padding: 10px 20px;
-    background-color: var(--green-dark);
+    background-color: var(--green-nav);
 }
 nav ul{
     display: flex;
