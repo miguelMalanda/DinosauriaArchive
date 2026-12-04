@@ -163,10 +163,69 @@ nav a:hover{
 }
 
 /* ---------- Árbol evolutivo ---------- */
-.tree h1{
+.tree h1, .encyclopedia h1{
     text-align: center;
     font-size: clamp(2rem, 5vw, 3.2rem);
     margin: 40px 0 30px;
+}
+
+/* ---------- Enciclopedia A-Z ---------- */
+.alphabet-tabs{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 900px;
+    margin: 0 auto 30px;
+    padding: 0 20px;
+    list-style: none;
+}
+.alphabet-tabs button{
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    background-color: var(--green-card);
+    color: var(--wheat);
+    border: 1px solid rgba(245, 222, 179, 0.25);
+    border-radius: 8px;
+    font-family: var(--title-font);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.alphabet-tabs button:hover:not(:disabled){
+    border-color: var(--glow);
+    color: var(--yellow);
+    box-shadow: 0 0 12px 2px var(--glow);
+}
+.alphabet-tabs button.active{
+    background-color: var(--green-nav);
+    border-color: var(--yellow);
+    color: var(--yellow);
+    box-shadow: 0 0 14px 2px var(--glow);
+}
+.alphabet-tabs button:disabled{
+    opacity: 0.28;
+    cursor: not-allowed;
+}
+.letter-header{
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto 30px;
+    padding: 0 20px 12px;
+    border-bottom: 1px solid rgba(245, 222, 179, 0.2);
+}
+.letter-header h2{
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+.letter-header p{
+    margin: 0;
+    color: var(--glow);
+    font-style: italic;
 }
 .breadcrumb{
     display: flex;
