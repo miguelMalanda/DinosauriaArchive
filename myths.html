@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <title>Myths &amp; Facts - Dinosauria Archive</title>
+    <link rel="icon" type="image/png" href="img/icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="img/icon.png" alt="Inicio">
+            </a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="evolution.html">Evolution</a></li>
+                <li><a href="encyclopedia.html">Encyclopedia</a></li>
+                <li><a href="myths.html" class="current">Myths &amp; Facts</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="myths">
+            <h1>Myths &amp; Facts</h1>
+            <p class="intro">
+                Movies and pop culture shaped how we imagine dinosaurs—sometimes brilliantly, sometimes not so accurately.
+                Explore some of the most famous dinosaur myths, or submit your own theory or species suggestion below.
+            </p>
+
+            <menu class="myth-filters" aria-label="Filter myths and facts">
+                <button class="active" data-filter="all">All</button>
+                <button data-filter="myth">Myths</button>
+                <button data-filter="fact">Facts</button>
+            </menu>
+
+            <section class="myths-grid" id="myths-grid"></section>
+        </section>
+
+        <section class="community">
+            <h2>Suggest a Myth or Dinosaur</h2>
+            <p class="intro">
+                Have a dinosaur myth you want checked, or a species missing from the archive? Send it directly by email.
+            </p>
+
+            <form class="dino-form" id="submission-form">
+                <label for="author">Your name</label>
+                <input type="text" id="author" name="author" required maxlength="40" placeholder="e.g. Alan Grant">
+
+                <label for="entry-type">Submission type</label>
+                <select id="entry-type" name="entry-type">
+                    <option value="Myth to verify">Myth / theory to verify</option>
+                    <option value="Dinosaur suggestion">Suggest a dinosaur for the archive</option>
+                </select>
+
+                <label for="topic">Title or dinosaur name</label>
+                <input type="text" id="topic" name="topic" required maxlength="80" placeholder="e.g. Did Brontosaurus actually exist?">
+
+                <label for="message">Details</label>
+                <textarea id="message" name="message" rows="4" required maxlength="400" placeholder="Explain the myth, theory, or why this dinosaur should be added..."></textarea>
+
+                <button type="submit" class="submit-btn">Send Suggestion</button>
+                <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+
+    </footer>
+
+    <script src="script.js" defer></script>
+    <script src="myths.js" defer></script>
+</body>
+</html>
