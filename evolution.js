@@ -1,106 +1,4 @@
-const tree = {
-    name: "Dinosauria",
-    image: "img/dinosauria.jpg",
-    description: "The group that includes all dinosaurs, from the first small Triassic runners to modern birds.",
-    era: "Late Triassic · ~230 million years ago",
-    children: [
-        {
-            name: "Ornithischia",
-            image: "img/ornithischia.jpg",
-            imagePosition: "center 55%",
-            description: "Bird-hipped dinosaurs. Mostly herbivorous, including armored, horned, and duck-billed dinosaurs.",
-            era: "Late Triassic – Late Cretaceous",
-            children: [
-                {
-                    name: "Thyreophora",
-                    image: "img/thyreopora.jpg",
-                    description: "Clade of herbivorous bird-hipped armored ornithischian dinosaurs",
-                    era: "Early Jurassic – Late Cretaceous",
-                    children:[
-                        {
-                            name: "Ankylosauria",
-                            image: "img/ankylosauria.jpg",
-                            description: "Group of heavily armored, four-legged, plant-eating dinosaurs",
-                            era: "Early Jurassic – Late Cretaceous",
-                            children:[]
-                        },
-                        {
-                            name: "Stegosauria",
-                            image: "img/stegosauria.jpg",
-                            description: "Clade of hervivorous dinosaurs best known for two rows of bony plates and spikes running along their backs and tails",
-                            era: "Middle Jurassic – Early Cretaceous",
-                            children:[]
-                        }
-                    ]
-                },
-                {
-                    name:"Cerapoda",
-                    image:"img/cerapoda.jpg",
-                    imagePosition: "center 40%",
-                    description: "Clade defined by asymmetrical tooth enamel that wore down into self-sharpening ridges, allowing them to efficiently chew tough vegetation",
-                    era: "Middle Jurassic – Late Cretaceous",
-                    children: [
-                        {
-                            name: "Ornithopoda",
-                            image: "img/ornithopoda.jpg",
-                            description: "A group formed by fast bipeds and large, dominant plant-eaters, including the duck-billed hadrosaurs",
-                            era: "Middle Jurassic – Late Cretaceous",
-                            children:[]
-                        },
-                        {
-                            name: "Marginocephala",
-                            image: "img/marginocephalia.jpg",
-                            imagePosition: "center 45%",
-                            description: "A group Named for the bony ridge, shelf, or fringe at the back of the skull",
-                            era: "Late Jurassic – Late Cretaceous",
-                            children:[
-                                {
-                                    name: "Ceratopsia",
-                                    image: "img/ceratopsia.jpg",
-                                    imagePosition: "center 50%",
-                                    description: "A group ranging from small, agile bipeds to massive, horned quadrupeds like Triceratops",
-                                    era: "Late Jurassic – Late Cretaceous",
-                                    children:[]
-                                },
-                                {
-                                    name: "Pachycephalosauria",
-                                    image: "img/pachycephalosauria.jpg",
-                                    description: "A group of bipedal marginocephalian dinosaurs known for their thickened, often dome-shaped skulls and bony knobs or spikes",
-                                    era: "Whole Cretaceous period",
-                                    children:[]
-                                }
-                            ]
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            name: "Saurischia",
-            image: "img/saurischia.jpg", // añade aquí la ruta de la imagen, ej: "img/theropoda.jpg"
-            description: "Lizard-hipped dinosaurs. Includes the giant long-necked sauropods and the bipedal theropods.",
-            era: "Late Triassic – Present (birds)",
-            children: [
-                {
-                    name: "Theropoda",
-                    image: "img/theropoda.jpg",
-                    imagePosition: "center 55%",
-                    description: "A diverse clade of saurischian dinosaurs that first appeared in the Late Triassic (around 230–233 million years ago) and survive today as birds",
-                    era: "Early Triassic – Present (birds)",
-                    children:[] 
-                },
-                {
-                    name: "Sauropodomorpha",
-                    image: "img/sauropodomorpha.jpg",
-                    description: "A clade that includes the giant, long-necked sauropods as well as earlier, smaller ancestors historically grouped as prosauropods",
-                    era: "Late Triassic – Late Cretaceous",
-                    children:[] 
-                }
-            ]
-        }
-    ]
-};
-
+// Los datos del árbol están en dinosaurs.js (variable global `tree`)
 // Pila con las ramas por las que ha ido entrando el usuario
 let path = [];
 
@@ -124,7 +22,9 @@ function createCard(node) {
     `;
 
     card.addEventListener("click", () => {
-        if (node.children && node.children.length > 0) {
+        if (node.type === "species") {
+            openSpeciesModal(node);
+        } else if (node.children && node.children.length > 0) {
             path.push(node);
             render();
         }
@@ -132,6 +32,55 @@ function createCard(node) {
 
     return card;
 }
+
+const dietIcons = {
+    carnivore: { icon: "🍖", label: "Carnivore" },
+    herbivore: { icon: "🌿", label: "Herbivore" },
+    omnivore:  { icon: "🍖🌿", label: "Omnivore" }
+};
+
+function openSpeciesModal(species) {
+    const modal = document.getElementById("species-modal");
+
+    const imgHTML = species.image
+        ? `<img class="species-modal-img" src="${species.image}" alt="${species.name}">`
+        : "";
+
+    const diet = dietIcons[species.diet];
+    const dietHTML = diet
+        ? `<span class="species-diet" title="${diet.label}" aria-label="${diet.label}">${diet.icon}</span>`
+        : "";
+
+    modal.innerHTML = `
+        <article class="species-modal-content">
+            <button class="modal-close" aria-label="Close">&times;</button>
+            ${imgHTML}
+            <section class="species-modal-body">
+                <header class="species-header">
+                    <h2>${species.name}</h2>
+                    ${dietHTML}
+                </header>
+                <h3 class="species-family">Family: ${species.family}</h3>
+                <ul class="species-facts">
+                    <li><strong>Where it lived:</strong>📍${species.location}</li>
+                    <li><strong>When it lived:</strong> ${species.when}</li>
+                    <li><strong>Duration:</strong> ${species.duration}</li>
+                </ul>
+                <p class="species-details">${species.details}</p>
+            </section>
+        </article>
+    `;
+
+    modal.querySelector(".modal-close").addEventListener("click", () => modal.close());
+    modal.showModal();
+}
+
+// Cerrar el modal si el usuario hace clic fuera del contenido
+document.getElementById("species-modal").addEventListener("click", (e) => {
+    if (e.target === e.currentTarget) {
+        e.currentTarget.close();
+    }
+});
 
 function renderBreadcrumb() {
     const nav = document.querySelector(".breadcrumb");

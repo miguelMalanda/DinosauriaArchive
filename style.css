@@ -223,6 +223,114 @@ nav a:hover{
     cursor: pointer;
 }
 
+/* ---------- Modal ampliado de especie ---------- */
+.species-modal{
+    padding: 0;
+    border: 1px solid rgba(245, 222, 179, 0.3);
+    border-radius: 16px;
+    background-color: var(--green-card);
+    color: var(--pale);
+    width: min(92vw, 760px);
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(144, 238, 144, 0.2);
+}
+.species-modal[open]{
+    animation: modalPop 0.25s ease-out;
+}
+.species-modal::backdrop{
+    background: rgba(10, 18, 12, 0.82);
+    backdrop-filter: blur(4px);
+}
+.species-modal-content{
+    position: relative;
+}
+.modal-close{
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(245, 222, 179, 0.35);
+    background-color: rgba(22, 38, 26, 0.85);
+    color: var(--wheat);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.modal-close:hover{
+    border-color: var(--glow);
+    color: var(--yellow);
+    box-shadow: 0 0 12px 2px var(--glow);
+}
+/* Imagen completa sin recortes */
+.species-modal-img{
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 60vh;
+    object-fit: contain;
+    background-color: var(--green-dark);
+}
+.species-modal-body{
+    padding: 24px 28px 30px;
+}
+.species-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 6px;
+}
+.species-header h2{
+    margin: 0;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+}
+.species-diet{
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    cursor: help;
+}
+.species-family{
+    margin: 0 0 16px;
+    font-size: 1.15rem;
+    color: var(--wheat);
+}
+.species-facts{
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--pale);
+    font-size: 1rem;
+}
+.species-facts strong{
+    color: var(--glow);
+    font-weight: normal;
+}
+.species-details{
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(245, 222, 179, 0.2);
+    color: var(--wheat);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+@keyframes modalPop{
+    from{
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to{
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
 /* Pantallas pequeñas */
 @media (max-width: 600px){
     nav{
