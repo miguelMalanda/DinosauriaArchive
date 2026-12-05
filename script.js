@@ -41,7 +41,6 @@ function openSpeciesModal(species) {
     modal.showModal();
 }
 
-// Cerrar el modal si el usuario hace clic fuera del contenido (solo en páginas que tengan modal)
 const speciesModal = document.getElementById("species-modal");
 if (speciesModal) {
     speciesModal.addEventListener("click", (e) => {

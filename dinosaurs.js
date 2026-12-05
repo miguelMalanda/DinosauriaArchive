@@ -486,7 +486,7 @@ const tree = {
                         {
                             name: "Tyrannosaurus rex",
                             type: "species",
-                            diet: "carnivore", // "carnivore", "herbivore" o "omnivore"
+                            diet: "carnivore",
                             image: "img/especies/tRex.jpg",
                             description: "One of the largest land predators ever to live, famous for its massive skull and bone-crushing bite.",
                             era: "Late Cretaceous · 68–66 Ma",

@@ -59,7 +59,7 @@ nav a:hover{
 }
 
 .logo{
-    flex-shrink: 0;             /* que el flex no lo aplaste */
+    flex-shrink: 0;
     padding: 0;
     border-radius: 50%;
 }
@@ -75,7 +75,7 @@ nav a:hover{
 }
 
 .hero{
-    position: relative;     /* referencia para colocar el h1 encima */
+    position: relative;
 }
 .hero img{
     display: block;
@@ -83,7 +83,6 @@ nav a:hover{
     height: clamp(280px, 55vh, 520px);
     object-fit: cover;              
     object-position: center 40%;
-    /* La imagen se desvanece hacia abajo y se funde con el fondo verde */
     -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
     mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
 }
@@ -91,7 +90,7 @@ nav a:hover{
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -0.4em;                 /* medio dentro de la imagen, medio fuera */
+    bottom: -0.4em;
     margin: 0;
     padding: 0 20px;
     text-align: center;
@@ -162,14 +161,12 @@ nav a:hover{
     margin: 20px 0 30px;
 }
 
-/* ---------- Árbol evolutivo ---------- */
 .tree h1, .encyclopedia h1, .myths h1{
     text-align: center;
     font-size: clamp(2rem, 5vw, 3.2rem);
     margin: 40px 0 30px;
 }
 
-/* ---------- Enciclopedia A-Z ---------- */
 .alphabet-tabs{
     display: flex;
     flex-wrap: wrap;
@@ -273,7 +270,6 @@ nav a:hover{
     gap: 30px;
     padding: 0 20px 60px;
 }
-/* Reutiliza el aspecto de .link-card; esto solo quita el estilo por defecto del <button> */
 .clade-card{
     width: min(100%, 320px);
     padding: 0;
@@ -282,7 +278,6 @@ nav a:hover{
     cursor: pointer;
 }
 
-/* ---------- Modal ampliado de especie ---------- */
 .species-modal{
     padding: 0;
     border: 1px solid rgba(245, 222, 179, 0.3);
@@ -324,7 +319,6 @@ nav a:hover{
     color: var(--yellow);
     box-shadow: 0 0 12px 2px var(--glow);
 }
-/* Imagen completa sin recortes */
 .species-modal-img{
     display: block;
     width: 100%;
@@ -390,7 +384,6 @@ nav a:hover{
     }
 }
 
-/* ---------- Mitos y Formulario ---------- */
 .myth-filters{
     display: flex;
     justify-content: center;
@@ -573,7 +566,6 @@ nav a:hover{
     font-style: italic;
 }
 
-/* Pantallas pequeñas */
 @media (max-width: 760px){
     .myth-card{
         grid-template-columns: 1fr;

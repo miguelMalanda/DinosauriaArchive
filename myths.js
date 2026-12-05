@@ -1,4 +1,3 @@
-// Cambia este correo por el tuyo para recibir las sugerencias de los usuarios
 const CONTACT_EMAIL = "mlopezm@fesb.hr";
 
 const myths = [
@@ -114,7 +113,6 @@ function renderMyths() {
     });
 }
 
-// Filtros del tablón (All / Myths / Facts)
 document.querySelectorAll(".myth-filters button").forEach(btn => {
     btn.addEventListener("click", () => {
         activeFilter = btn.dataset.filter;
@@ -124,7 +122,6 @@ document.querySelectorAll(".myth-filters button").forEach(btn => {
     });
 });
 
-// Envío real por correo (mailto:) para que te lleguen las propuestas directamente
 document.getElementById("submission-form").addEventListener("submit", (e) => {
     e.preventDefault();
 

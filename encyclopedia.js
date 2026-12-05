@@ -1,4 +1,3 @@
-// Recorre el árbol de dinosaurs.js y extrae todas las especies en una lista plana
 function collectSpecies(node, list = []) {
     if (node.type === "species") {
         list.push(node);
@@ -12,7 +11,6 @@ const allSpecies = collectSpecies(tree).sort((a, b) => a.name.localeCompare(b.na
 const availableLetters = new Set(allSpecies.map(s => s.name[0].toUpperCase()));
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
-// Empezamos abriendo el libro en la primera letra disponible (A)
 let activeLetter = alphabet.find(letter => availableLetters.has(letter)) || "ALL";
 
 function createSpeciesCard(species) {
@@ -42,7 +40,6 @@ function renderTabs() {
     const tabs = document.querySelector(".alphabet-tabs");
     tabs.innerHTML = "";
 
-    // Pestaña "All" para ver todas las especies a la vez
     const allBtn = document.createElement("button");
     allBtn.textContent = "All";
     allBtn.className = activeLetter === "ALL" ? "active" : "";
@@ -52,7 +49,6 @@ function renderTabs() {
     });
     tabs.appendChild(allBtn);
 
-    // Pestañas A-Z
     alphabet.forEach(letter => {
         const btn = document.createElement("button");
         btn.textContent = letter;
