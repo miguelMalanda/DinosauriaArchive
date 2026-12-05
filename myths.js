@@ -27,12 +27,12 @@ const myths = [
         sourceUrl: "https://www.smithsonianmag.com/science-nature/why-a-pterosaur-is-not-a-dinosaur-87082921/"
     },
     {
-        claim: "Stegosaurus and T. rex lived at the same time",
+        claim: "Stegosaurus had a second brain in its hip",
         verdict: "myth",
         image: "img/especies/stegosaurus.jpg",
-        explanation: "The Age of Dinosaurs lasted roughly 165 million years, meaning many famous dinosaurs were separated by vast stretches of time. Stegosaurus roamed North America during the Late Jurassic around 150 million years ago, while Tyrannosaurus rex did not appear until the very end of the Late Cretaceous, 68 to 66 million years ago. More time separates Stegosaurus from T. rex (~80 million years) than separates T. rex from humans today (~66 million years).",
-        sourceName: "Smithsonian Magazine",
-        sourceUrl: "https://www.smithsonianmag.com/science-nature/on-dinosaur-time-65556840/"
+        explanation: "In the late 19th century, paleontologist Othniel Charles Marsh noticed an enlarged cavity in the hip region of Stegosaurus's spinal canal—much larger than its walnut-sized skull brain—and speculated it held a 'posterior brain' to control its hind legs and tail. Modern paleontology has thoroughly debunked this idea: like all vertebrates, dinosaurs only had one brain. Instead, that expanded space likely housed a glycogen body, an energy-storing structure still found in the lower spinal cord of modern birds, along with nerve bundles coordinating its massive hindquarters.",
+        sourceName: "Smithsonian magazine",
+        sourceUrl: "https://www.smithsonianmag.com/science-nature/the-double-dinosaur-brain-myth-12155823/"
     },
     {
         claim: "Velociraptor was human-sized and scaly",
